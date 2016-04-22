@@ -9,17 +9,14 @@ Here we will walk you through setting up the application, configuring mySQL, Sen
 <p>1. Create a free account at [Sendgrid](http://sendgrid.com)
 <p>2. Edit `config.php` file and change `$sgactive = "false";` to `$sgactive = "true";`. Then replace the following variables with your sendgrid credentials.
 <p>
-`//Sendgrid`
-<br>
-`$sgactive = "true";`
-<br>
-`$apiuser = "sendgridusername";`
-<br>
-`$apipass = "sendgridpassword";`
-<br>
-`$emailto = "notificationemail@domain.com";`
-<br>
-`$emailfrom = "sender@yourdomain.com";`
+```
+//Sendgrid
+$sgactive = "true";
+$apiuser = "sendgridusername";
+$apipass = "sendgridpassword";
+$emailto = "notificationemail@domain.com";
+$emailfrom = "sender@yourdomain.com";
+```
 <p>3. Test settings by running `php gencookie.php` and `php start.php`
 #Setting up SMS 
 <p>*Twilio is a paid messaging service! $1.00 per Month + $0.0075 notification*
@@ -27,38 +24,28 @@ Here we will walk you through setting up the application, configuring mySQL, Sen
 <p>1. Signup for an account at [Twilio.com](https://www.twilio.com/)
 <p>Edit `config.php` file to match your Twilio account settings and change `$twilioactive = "false";` to `$twilioactive = "true";`
 <p>
-`//Twilio`
-<br>
-`$twilioactive = "true";`
-<br>
-`$AccountSid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";` Available at Account Settings on Twilio 
-<br>
-`$AuthToken = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";` Available at Account Settings on Twilio 
-<br>
-`$fromnumber = "12625555555";` Available at Phone Numbers on Twilio<br>
-`$people = array(`
-<br>
-`	"12625551234" => "YourName",` The phone number where you wish to receive notifications
-<br>
-`);`
-
+```
+//Twilio
+$twilioactive = "true";
+$AccountSid = "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"; //Available at Account Settings on Twilio 
+$AuthToken = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"; //Available at Account Settings on Twilio 
+$fromnumber = "12625555555"; //Available at Phone Numbers on Twilio<br>
+$people = array(
+	"12625551234" => "YourName", //The phone number where you wish to receive notifications
+);
+```
 #Setting up MySQL
 <p>*If you do not plan on using mySQL you may skip this step*
 <p>1. Import hhs.sql file to database
 <p>2. Edit `config.php` file in `hhslunchbalance/` to match your database settings and change `$dbactive = "false"` to `$dbactive = "true"`. 
-
-`//Database`
-<br>
-`$dbactive = "true";`
-<br>
-`$server = "localhost";`
-<br>
-`$dbuser = "root";`
-<br>
-`$dbpass = "password";`
-<br>
-`$dbname = "hhs";`
-
+```
+//Database
+$dbactive = "true";
+$server = "localhost";
+$dbuser = "root";
+$dbpass = "password";
+$dbname = "hhs";
+```
 #Create Notification Schedule
 *To have the application run you must setup the task using crontab*
 <p>
@@ -66,10 +53,10 @@ Run `crontab -e`
 <p>
 Place the following at the end of the file, replacing `fulldirectorypath` as the directory where hhslunchbalance is located
 <p>
-
- `30 12 * * 1-5 php /fulldirectorypath/hhslunchbalance/gencookie.php` 
-<br>
- `40 12 * * 1-5  php /fulldirectorypath/hhslunchbalance/start.php`
+```
+ 30 12 * * 1-5 php /fulldirectorypath/hhslunchbalance/gencookie.php 
+ 40 12 * * 1-5  php /fulldirectorypath/hhslunchbalance/start.php
+```
 <p>
 Save the file!
 <p> You will now receive notifications via the options you enabled previously at 12:40pm every weekday
